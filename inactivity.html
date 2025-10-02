@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <title>People management</title>
+    <!-- <link rel="stylesheet" href="../style.css"> -->
+    <link rel="stylesheet" href="inactivity.css">
+    <link rel="shortcut icon" href="../src/Solvo_favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+ 
+  </head>
+
+<body>
+    <div class="main-cont">
+        <div id="loading-overlay" class="invisible">
+            <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs"
+                type="module"></script>
+
+            <dotlottie-player src="https://lottie.host/c7dd2669-8a2c-40a4-8250-3340015aca06/Tgky9vFGpm.json"
+                background="transparent" speed="1" style="width: 300px; height: 300px;" loop
+                autoplay></dotlottie-player>
+        </div>
+        <div class="floating-window-cont invisible floating-success" id="floatingErr">
+            <div class="floating-window rounded">
+                <div class="floating-scroll">
+                    <img onclick="hideFloating()" class="floating-close" src="../src/close.png" alt=""></img>
+                    <center><img alt="img"></center>
+                    <h3>::</h3>
+                    <p id="floating-msg"></p>
+                </div>
+            </div>
+        </div>
+        <div class="header">
+            <div class="display-flex gap-1rem">
+                <div class="button-with-descr" onclick="location.replace('../index.html')">
+                    <img src="../src/home.png" alt="">
+                    <p>home</p>
+                </div>
+                <img class="header-logo" src="../src/SolvoLogin.png" alt="">
+            </div>
+            <div class="display-flex">
+                <div class="button-with-descr" onclick="logout('.')">
+                    <img src="../src/logout.png" alt="">
+                    <p>Logout</p>
+                </div>
+            </div>
+        </div>
+        <div class="cont">
+            <h1 class="rounded red-bkg">ACTIVITY OVERVIEW</h1>
+            <div class="content">
+     <div class="titles">
+    <h4 class="titles">INACTIVE SOULVER</h4>
+    <i class="bi bi-info-circle" 
+   data-bs-toggle="tooltip" 
+   data-bs-placement="top" 
+   data-bs-title="Soulvers with more than three days of inactivity in ActivTrak. Please review and select the reason for their inactivity.">
+</i>
+    </div>
+   <div class="table-wrapper">
+  <table >
+    <thead>
+      <tr>
+        <th>Soulver</th>
+        <th>Last Activity Log</th>
+        <th>Inactive Days</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <div class="cuerpo-scroll">
+    <tbody class="inactive-tbody" id="inactive-table-body">
+      <tr >
+      </tr>
+    </tbody>
+    </div>
+  </table>
+</div>
+  <div class="titles">
+    <h4 class="titles">UNPRODUCTIVE SOULVERS</h4>
+        <i class="bi bi-info-circle" 
+          data-bs-toggle="tooltip" 
+          data-bs-placement="top"
+ data-bs-html="true" 
+   data-bs-title="Soulvers with productivity levels below the expected targets and completion objectives. Please review and select the reason for their low performance.">
+</i>
+    </div>
+    <div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th >Soulver</th>
+        <th class="week">Week</th>
+        <th>Work Time</th>
+        <th>Productive Active</th>
+        <th>Productive Pasive</th>
+        <th style="width: 4rem;">Target</th>
+       <th style="width: 7rem;">Absenteeism</th>
+       <th style="width: 7rem;">Completion</th>
+       <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="name-solver">SOLAK908 - Jhonn Emanuel Carabali Filigrana</td>
+        <td class="td">2025-09-01</td>
+        <td class="td">32,6</td>
+        <td class="td">14,0</td>
+        <td class="td">16,6</td>
+        <td class="td">41,5</td>
+        <td class="td">0</td>
+        <td class="td">79%</td>
+        <td><button id="btn-send-reason" class="send-comments-btn" style="width: 8rem;">SEND REASON</button></td>
+      </tr>
+      <tr>
+        <td class="name-solver">SOLAK908 - Jhonn Emanuel Carabali Filigrana</td>
+        <td class="td">2025-09-01</td>
+        <td class="td">32,6</td>
+        <td class="td"> 14,0</td>
+        <td class="td">16,6</td>
+        <td class="td">41,5</td>
+        <td class="td">0</td>
+        <td class="td">79%</td>
+        <td><button  class="send-comments-btn  " style="width: 8rem;">SEND REASON</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+ <div id="modpay" class="modal1">
+  <div class="small-card rounded center-self grid-rowspan-2 no-padding-bottom modal">
+    <div  class="form-cont">
+      <div class="grid-rowspan-2">
+        <p class="grid-rowspan card-title-nopad">Remember that if the solver is not Active or presents any news of absence (Disability, vacations, paid and unpaid leave,) these must be reported in our official media and show the flags of each country, with the links used on the Headcount page:</p>
+        <div class="grid-rowspan display-flex flex-center">
+          <div class="display-flex">
+            <div class="button-with-descr bigger-img" onclick="window.open('https://solvoco.midasoft.co/NGMidasoft/login/CO')">
+              <img src="../src/colombia.png" alt="">
+              <p>Colombia</p>
+            </div>
+          </div>
+          <div class="display-flex">
+            <div class="button-with-descr bigger-img" onclick="window.open('https://solvoarg.midasoft.co/NGMidasoft/login/SA')">
+              <img src="../src/argentina.png" alt="">
+              <p>Argentina</p>
+            </div>
+          </div>
+          <div class="display-flex">
+            <div class="button-with-descr bigger-img" onclick="window.open('https://forms.office.com/r/BQeVqLMbu4')">
+              <img src="../src/mexico.png" alt="">
+              <p>Mexico</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid-rowspan centered-self">
+        <p class="card-title-nopad">If the soulver is active, please report the inconsistency of ActivTrack through our IT portal.</p>
+        <div class="grid-rowspan display-flex flex-center">
+          <div class="display-flex">
+            <div class="button-with-descr bigger-img" onclick="window.open('https://solvoglobal.atlassian.net/servicedesk/customer/portal/2')">
+              <img src="../src/soltec.png" alt="">
+              <p>SOLTEC</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-cont">
+        <div class="fancy-input-cont centered-self grid-rowspan-2">
+          <label for="comments">Send comments to the HR team</label>
+          <input type="text" id="comments" class="fancy-input non-selectable-text">
+        </div>
+      <div class="buttons-container">
+        <input type="button" class="close-modpay grid-rowspan-2 btns cancel" value="CANCEL">
+        <input  type="submit" class=" grid-rowspan-2 btns submit" value="SEND COMMENTS" onclick="sendComment()">
+           </div>
+      </div>
+    </div>
+  </div>
+  </div>
+      <div id="modSend" class="modal1">
+       <div class="modSendReason">
+         <h3>SEND REASON</h3>
+         <P style="text-align: center; color: #616a6b;">Please select one of the following reason for Soulver's current productivity level:</P>
+      <div class="custom-select" id="custom-reason-select">
+    
+    <div class="select-header" id="selected-reason" data-value="" style="color: #616a6b; border: 1px solid #d04116;">
+        Select reason <span class="arrow-icon">▼</span>
+    </div>
+    
+    <div class="select-options-list" id="reason-options-list">
+        <ul>
+            <li class="option" data-value="">Select reason</li>
+            <li class="option" data-value="Absenteeism not Reported Yet">Absenteeism not Reported Yet</li>
+            <li class="option" data-value="Absenteeism Reported">Absenteeism Reported</li>
+            <li class="option" data-value="Activtrak Issues">Activtrak Issues</li>
+            <li class="option" data-value="Attending Presencial Activities">Attending Presencial Activities</li>
+            <li class="option" data-value="Client Visit">Client Visit</li>
+            <li class="option" data-value="Holiday Not Worked / Not Reported">Holiday Not Worked / Not Reported</li>
+            <li class="option" data-value="Low Workload">Low Workload</li>
+            <li class="option" data-value="PC was Recently Changed">PC was Recently Changed</li>
+            <li class="option" data-value="Personal Issues">Personal Issues</li>
+            <li class="option" data-value="Recently Hire-Training">Recently Hire-Training</li>
+            <li class="option" data-value="Travel">Travel</li>
+            <li class="option" data-value="Work Avoidance">Work Avoidance</li>
+            <li class="option" data-value="Working with Personal Devices">Working with Personal Devices</li>
+            <li class="option" data-value="Wrong Target">Wrong Target</li>
+        </ul>
+    </div>
+    
+    <input type="hidden" name="reason" id="hidden-reason-value">
+</div><br>
+       <div class="footer-buttons">
+        <button id="btn-reason-cancel" class="btn-cancel">CANCEL</button>
+        <button class="btn-submit">SUBMIT</button>
+       </div>
+       </div>
+    </div>
+  </div>  
+    <br><br>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="../main.js"></script>
+    <script src="inactivity.js"></script>
+ 
+</body>
+
+</html>
